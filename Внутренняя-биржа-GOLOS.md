@@ -5,7 +5,9 @@
 **JavaScript:**
 
 ```js
-const acc = 'cyberfounder' // имя аккаунта, который будет создавать ордер
+golos.config.set('websocket', 'wss://apibeta.golos.today/ws')
+
+const acc = 'snake' // имя аккаунта, который будет создавать ордер
 const wif = '5JFZC7AtEe1wF2ce6vPAUxDeevzYkPgmtR14z9ZVgvCCtrFAaLw' // приватный active-ключ
 
 const orderid = Math.floor(Date.now() / 1000) // у каждого ордера должен быть уникальный id, который необходимо сгенерировать. Здесь применяется один из способов
