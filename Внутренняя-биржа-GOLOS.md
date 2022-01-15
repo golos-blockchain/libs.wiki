@@ -2,7 +2,7 @@
 
 На внутренней продаже GOLOS можно покупать и продавать средства в GOLOS, GBG и токенах UIA. Чтобы продать или купить средства, нужно создать ордер.
 
-**JavaScript:**
+### JavaScript
 
 ```js
 golos.config.set('websocket', 'wss://apibeta.golos.today/ws')
@@ -24,7 +24,7 @@ try {
 }
 ```
 
-**Python:**
+### Python
 
 ```python
 #!/usr/bin/env python3
@@ -72,11 +72,10 @@ except Exception as err:
 - expiration - сколько времени висеть ордеру (в данном случае 1 час)
 
 ## Отмена ордера
-## Cancel order
 
 Аккаунт может отменить созданный им ордер, если по нему еще не прошли сделки.
 
-**JavaScript:**
+#### JavaScript
 
 ```js
 const orderid = 13548 // а так неправильно: orderid = '13548'
@@ -89,7 +88,7 @@ try {
 }
 ```
 
-**Python:**
+### Python
 
 ```python
 orderid = 13548 # а так неправильно: orderid = '13548'
