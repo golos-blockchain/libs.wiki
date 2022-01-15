@@ -105,3 +105,28 @@ except Exception as err:
     print('order not canceled')
     logging.error(err, exc_info=True)
 ```
+
+## Как узнать балансы пользователя
+
+#### JavaScript
+
+```js
+const res = await golos.api.getAccounts(['snake'])
+if (!data[0]) {
+    console.log('no such account')
+} else {
+    console.log(data[0].balance) // GOLOS
+    console.log(data[0].sbd_balance) // GBG
+}
+```
+
+#### Python
+
+```js
+data = steem.get_accounts(['snake'])
+if not len(data):
+    print('no such account')
+else:
+    print(data[0]['balance']) # GOLOS
+    print(data[0]['sbd_balance']) # GBG
+```
