@@ -22,7 +22,8 @@ try {
 }
 ```
 
-Python:
+**Python:**
+
 ```python
 #!/usr/bin/env python3
 from datetime import datetime, timedelta
@@ -61,7 +62,8 @@ except Exception as err:
     logging.error(err, exc_info=True)
 ```
 
-В этом примере:
+**В этом примере:**
+
 - 1.000 GOLOS продаем. Они спишутся с баланса в момент создания ордера
 - 0.010 GBG покупаем за 1.000 GOLOS
 - false означает, что не следует использовать Immediate-Or-Cancel, то есть если нет подходящего ордера для сделки, то ордер будет висеть до момента expiration. Если заменить false на true, то при создании ордера сработает IOC и если нет подходящего ордера, то созданный ордер сразу самоуничтожится.
