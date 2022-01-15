@@ -78,7 +78,7 @@ except Exception as err:
 **JavaScript:**
 
 ```js
-const orderid = 13548 # а так неправильно: orderid = '13548'
+const orderid = 13548 // а так неправильно: orderid = '13548'
 
 try {
     const res = await golos.broadcast.limitOrderCancelAsync(wif, acc, orderid)
@@ -105,7 +105,3 @@ except Exception as err:
     print('order not canceled')
     logging.error(err, exc_info=True)
 ```
-
-**В этом примере:**
-
-- Обратите внимание, что orderid - это число. Правильно:
