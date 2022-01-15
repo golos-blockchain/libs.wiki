@@ -32,7 +32,7 @@ from golos.steem import Steem
 from golos.transactionbuilder import TransactionBuilder
 from golosbase import operations
 
-acc = 'cyberfounder'
+acc = 'snake'
 wif = '5JFZC7AtEe1wF2ce6vPAUxDeevzYkPgmtR14z9ZVgvCCtrFAaLw'
 
 steem = Steem('wss://apibeta.golos.today/ws')
