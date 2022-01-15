@@ -18,9 +18,9 @@ expiration = expiration.toISOString().substr(0, 19) // получается фо
 
 try {
     const res = await golos.broadcast.limitOrderCreateAsync(wif, acc, orderid, '1.000 GOLOS', '0.010 GBG', false, expiration)
-    console.log('order created');
+    console.log('order created')
 } catch (err) {
-    console.error('cannot create order', err);
+    console.error('cannot create order', err)
 }
 ```
 
@@ -70,3 +70,42 @@ except Exception as err:
 - 0.010 GBG покупаем за 1.000 GOLOS
 - false означает, что не следует использовать Immediate-Or-Cancel, то есть если нет подходящего ордера для сделки, то ордер будет висеть до момента expiration. Если заменить false на true, то при создании ордера сработает IOC и если нет подходящего ордера, то созданный ордер сразу самоуничтожится.
 - expiration - сколько времени висеть ордеру (в данном случае 1 час)
+
+### Отмена ордера
+
+Аккаунт может отменить созданный им ордер, если по нему еще не прошли сделки.
+
+**JavaScript:**
+
+```js
+const orderid = 13548 # а так неправильно: orderid = '13548'
+
+try {
+    const res = await golos.broadcast.limitOrderCancelAsync(wif, acc, orderid)
+    console.log('order canceled')
+} catch (err) {
+    console.error('cannot cancel order', err)
+}
+```
+
+**Python:**
+
+```python
+orderid = 13548 # а так неправильно: orderid = '13548'
+
+op = operations.LimitOrderCancel(
+    owner=acc,
+    orderid=orderid
+)
+
+try:
+    steem.commit.finalizeOp([op], acc, 'active')
+    print('order canceled')
+except Exception as err:
+    print('order not canceled')
+    logging.error(err, exc_info=True)
+```
+
+**В этом примере:**
+
+- Обратите внимание, что orderid - это число. Правильно:
