@@ -41,7 +41,6 @@ python -m pip install python-golos appdirs
 ```python
 #!/usr/bin/env python3
 from golos.steem import Steem
-from golos.blockchain import Blockchain
 
 steem = Steem('wss://api-full.golos.id/ws')
 print('Connected to GOLOS successfully!')
