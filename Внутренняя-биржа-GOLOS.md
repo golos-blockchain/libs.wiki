@@ -2,7 +2,7 @@
 
 На внутренней продаже GOLOS можно покупать и продавать средства в GOLOS, GBG и токенах UIA. Чтобы продать или купить средства, нужно создать ордер.
 
-### JavaScript
+#### JavaScript
 
 ```js
 golos.config.set('websocket', 'wss://apibeta.golos.today/ws')
@@ -24,7 +24,7 @@ try {
 }
 ```
 
-### Python
+#### Python
 
 ```python
 #!/usr/bin/env python3
