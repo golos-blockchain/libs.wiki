@@ -118,15 +118,40 @@ if (!data[0]) {
     console.log(data[0].balance) // GOLOS
     console.log(data[0].sbd_balance) // GBG
 }
+
+// для UIA следует использовать get_accounts_balances
+
+const balances = await golos.api.getAccountsBalances(['lex'])
+const dogecoin = balances[0]['DOGECOIN']
+if (dogecoin) {
+    console.log(dogecoin.balance)
+    console.log(dogecoin.tip_balance)
+    console.log(dogecoin.market_balance)
+} else {
+    console.log('no DOGECOIN balance')
+}
 ```
 
 #### Python
 
-```js
+```python
 data = steem.get_accounts(['snake'])
 if not len(data):
     print('no such account')
 else:
     print(data[0]['balance']) # GOLOS
     print(data[0]['sbd_balance']) # GBG
+
+# для UIA следует использовать get_accounts_balances
+
+balances = steem.call('get_accounts_balances', ['lex'], api='database_api')
+data = None
+try:
+    data = balances[0]['DOGECOIN']
+except KeyError as err:
+    print('no DOGECOIN balance')
+if not data == None:
+    print(data['balance'])
+    print(data['tip_balance'])
+    print(data['market_balance'])
 ```
