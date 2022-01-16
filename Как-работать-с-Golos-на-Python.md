@@ -8,11 +8,17 @@
 ```sh
 sudo add-apt-repository ppa:deadsnakes/ppa
 ```
+Затем используйте эти команды:
 ```sh
 sudo apt-get update
-sudo apt-get install python3.7 python3.7-dev
+sudo apt-get install python3.7 python3.7-dev python3.7-venv
 ```
-Обратите внимание, что устанавливается и пакет **-dev**, он понадобится для сборки python-golos.
+(Пакет **-dev** нужен для сборки python-golos. А пакет **-venv** для установки pip.)  
+Установите pip:
+```sh
+python3.7 -m ensurepip
+```
+Готово.
 
 #### Windows
 
