@@ -4,9 +4,11 @@
 
 ### Установка Python и инструментов для сборки
 
-Чтобы установить Python на **Linux** и не приходилось собирать его из исходного кода, используйте эти команды:
+Чтобы установить Python на **Linux** и не приходилось собирать его из исходного кода, добавьте этот репозиторий:
 ```sh
 sudo add-apt-repository ppa:deadsnakes/ppa
+```
+```sh
 sudo apt-get update
 sudo apt-get install python3.7 python3.7-dev
 ```
