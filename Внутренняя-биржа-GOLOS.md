@@ -144,7 +144,7 @@ else:
 
 # для UIA следует использовать get_accounts_balances
 
-balances = steem.call('get_accounts_balances', ['lex'], api='database_api')
+balances = steem.get_accounts_balances(['lex'])
 data = None
 try:
     data = balances[0]['DOGECOIN']
