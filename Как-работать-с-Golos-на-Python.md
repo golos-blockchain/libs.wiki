@@ -38,11 +38,11 @@ Bспользуйте [эту](https://www.python.org/downloads/macos/) стра
 1. Создайте папку hellogolospy
 2. Установите библиотеку python-golos, а также ее зависимости (библиотеку appdirs):
 ```sh
-python3.7 -m pip install python-golos appdirs
+python3.7 -m pip install golos-lib-python
 ```
 или (Windows)
 ```sh
-python -m pip install python-golos appdirs
+python -m pip install golos-lib-python
 ```
 Библиотеки устанавливаются для всей системы (в site-packages), а не в конкретную папку.  
 3. Создайте скрипт:
