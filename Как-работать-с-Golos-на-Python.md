@@ -13,7 +13,7 @@ sudo add-apt-repository ppa:deadsnakes/ppa
 sudo apt-get update
 sudo apt-get install python3.7 python3.7-dev python3.7-venv
 ```
-(Пакет **-dev** нужен для сборки python-golos. А пакет **-venv** для установки pip.)  
+(Пакет **-dev** нужен для сборки golos-lib-python. А пакет **-venv** для установки pip.)  
 Установите pip:
 ```sh
 python3.7 -m ensurepip
@@ -31,12 +31,12 @@ python3.7 -m ensurepip
 
 #### macOS
 
-Bспользуйте [эту](https://www.python.org/downloads/macos/) страницу, а затем выполните [эти](https://github.com/golos-blockchain/lib-python#homebrew-build-prereqs) инструкции.
+Используйте [эту](https://www.python.org/downloads/macos/) страницу, а затем выполните [эти](https://github.com/golos-blockchain/lib-python#homebrew-build-prereqs) инструкции.
 
 ### Создание скрипта
 
 1. Создайте папку hellogolospy
-2. Установите библиотеку python-golos, а также ее зависимости (библиотеку appdirs):
+2. Установите библиотеку golos-lib-python:
 ```sh
 python3.7 -m pip install golos-lib-python
 ```
