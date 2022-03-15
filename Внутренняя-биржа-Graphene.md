@@ -94,6 +94,28 @@ async function main() {
 main()
 ```
 
+#### Python
+
+```python
+#!/usr/bin/env python3
+from bitshares import BitShares
+from bitshares.account import Account
+
+print('Connecting...')
+
+bs = BitShares(
+    'wss://gph.lexai.host/',
+    nobroadcast=True,
+    bundle=True,
+)
+
+print('Processing...')
+
+account = Account('alice') # если аккаунта нет, то эта строка упадет с ошибкой
+print(account.balance('GPH')) # если аккаунт есть, а баланса нет, то ничего не упадет, а будет 0
+print(account.balance('RUDEX.GOLOS')) 
+```
+
 ## Создание ордера
 
 #### JavaScript
@@ -140,6 +162,28 @@ tr.broadcast()
 - 1.00001 GPH покупаем за 1.500 RUDEX.GOLOS
 - fill_or_kill: false означает, что не следует использовать Immediate-Or-Cancel, то есть если нет подходящего ордера для сделки, то ордер будет висеть до момента expiration. Если заменить false на true, то при создании ордера сработает IOC и если нет подходящего ордера, то созданный ордер сразу самоуничтожится.
 - expiration - сколько времени висеть ордеру (в данном случае 1 час)
+
+#### Python
+```python
+#!/usr/bin/env python3
+...
+from bitshares.market import Market
+...
+# при первом запуске нужно создать кошелек с ключами
+# bs.wallet.create('mypassword') # замените на рандомную строку
+# bs.wallet.addPrivateKey('5K...')
+
+market = Market('RUDEX.GOLOS:GPH')
+market.bitshares.wallet.unlock('mypassword')
+print(market.sell(1.500, 1.00001, account='test1'))
+```
+
+**В этом примере:**
+
+- 1.500 RUDEX.GOLOS продаем
+- 1.00001 GPH покупаем за 1.500 RUDEX.GOLOS
+- fill_or_kill будет false. Это означает, что не следует использовать Immediate-Or-Cancel, то есть если нет подходящего ордера для сделки, то ордер будет висеть до момента expiration. Если сделать так: `market.sell(1.500, 1.00001, killfill=False, account='test1')`, то при создании ордера сработает IOC и если нет подходящего ордера, то созданный ордер сразу самоуничтожится.
+- expiration (сколько времени висеть ордеру) будет 7 дней. Если это не подходит, то можно задать параметр `expiration`.
 
 ## Отмена ордера
 
