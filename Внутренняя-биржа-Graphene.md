@@ -211,3 +211,19 @@ tr.add_signer(pKey, pKey.toPublicKey().toPublicKeyString())
 
 tr.broadcast()
 ```
+
+### Python
+
+```python
+#!/usr/bin/env python3
+...
+from bitshares.account import Account
+from bitshares.market import Market
+...
+
+account = Account('test1')
+
+market = Market('RUDEX.GOLOS:GPH')
+market.bitshares.wallet.unlock('mypassword')
+print(market.cancel(account.openorders[0]['id'], account='test1'))
+```
