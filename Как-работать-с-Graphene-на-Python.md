@@ -25,13 +25,13 @@ python3.7 -m ensurepip
 Если у вас Windows, используйте [эту](https://www.python.org/downloads/windows/) страницу. Найдите там самую новую версию, которая имеет ссылку типа "Download Windows installer (64-bit)". В случае, если Windows 32-битный и этот установщик не работает, используйте "Download Windows installer (32-bit)".  
 **Важно:** при установке обязательно отметьте флажок "Add Python to PATH", чтобы Python был доступен из PowerShell (терминала). Если вы установили Python без этого флажка, переустановите Python.
 
-Затем необходимо установить Microsoft Visual Studio не ниже 2015, а рекомендуется 2019 (https://visualstudio.microsoft.com/visual-cpp-build-tools/ и выбрать пункт "Классические приложения C++", остальное по умолчанию). Это необходимо для работы библиотеки python-golos.
+Затем необходимо установить Microsoft Visual Studio не ниже 2015, а рекомендуется 2019 (https://visualstudio.microsoft.com/visual-cpp-build-tools/ и выбрать пункт "Классические приложения C++", остальное по умолчанию). Это необходимо для работы библиотеки python-bitshares.
 
 Кроме того, необходимо установить OpenSSL.
 
 #### macOS
 
-Используйте [эту](https://www.python.org/downloads/macos/) страницу, а затем выполните [эти](https://github.com/golos-blockchain/lib-python#homebrew-build-prereqs) инструкции.
+Используйте [эту](https://www.python.org/downloads/macos/) страницу.
 
 ### Установка библиотеки python-bitshares
 
