@@ -11,12 +11,16 @@ sudo add-apt-repository ppa:deadsnakes/ppa
 Затем используйте эти команды:
 ```sh
 sudo apt-get update
-sudo apt-get install python3.7 python3.7-dev python3.7-venv
+sudo apt-get install python3.7 python3.7-dev python3.7-venv libffi-dev
 ```
-(Пакет **-dev** нужен для сборки python-bitshares. А пакет **-venv** для установки pip.)  
+(Пакет **-dev** нужен для сборки python-bitshares. А пакет **-venv** для установки pip. Пакет libffi-dev нужен для подписывания операций в python-bitshares)  
 Установите pip:
 ```sh
 python3.7 -m ensurepip
+```
+Установите cffi:
+```sh
+python3.7 -m pip install cffi
 ```
 Готово.
 
