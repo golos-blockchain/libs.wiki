@@ -47,7 +47,7 @@ node --version
 ```sh
 npm install golos-lib-js
 ```
-4. Создайте в папке скрипт index**.mjs** со следующим кодом:
+4. Создайте в папке скрипт index.**mjs** со следующим кодом:
 ```js
 import golos from 'golos-lib-js'
 
@@ -60,7 +60,7 @@ async function main() {
 
 main()
 ```
-А если используете Node.js старше 14, то переименуйте файл в index**.js** и вместо import используйте
+А если используете Node.js старше 14, то переименуйте файл в index.**js** и вместо import используйте
 ```js
 const golos = require('golos-lib-js')
 ```
